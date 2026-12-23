@@ -1,0 +1,244 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Jaankari</title><meta name="theme-color" content="#4f46e5"><style>
+body{margin:0;font-family:system-ui,sans-serif;background:#0f1020;color:#eee;padding:14px}main{max-width:520px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center}
+input,button,textarea{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:0;font:inherit;margin-top:8px}
+button{background:#4f46e5;color:#fff;font-weight:600}button:disabled{opacity:.5}.small{width:auto;padding:8px 12px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}nav button{background:#1b1d36;font-size:14px;padding:10px 2px}nav button.on{background:#4f46e5}
+.card{background:#1b1d36;border-radius:12px;padding:14px;margin-top:12px;overflow-wrap:anywhere}
+.row{display:flex;gap:8px}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}.grid b{display:block;font-size:17px}
+img{width:100%;border-radius:12px;margin-top:12px}pre{white-space:pre-wrap;font-family:inherit}a{color:#a5b4fc}small{color:#aaa}
+select{padding:9px;border-radius:10px;font:inherit}.recent{background:#2a2d52;font-size:13px}
+body.light{background:#f4f5fb;color:#161728}body.light .card{background:#fff}body.light nav button:not(.on),body.light .recent{background:#dfe1f5;color:#161728}body.light a{color:#3730a3}body.light small{color:#555}body.light input{border:1px solid #bbb}
+nav{display:flex;flex-wrap:wrap}nav button{width:auto;flex:1 1 30%}canvas{width:100%;border-radius:12px;margin-top:12px}.check{display:block;padding:8px 0}input[type=color]{height:48px;padding:4px}
+/* rang-birange design */
+#tab-video{--c:#e11d48}#tab-video::before{content:"🎬";display:block;font-size:22px}body:has(#tab-video.on){--a:#e11d48}
+#tab-compare{--c:#c2410c}#tab-compare::before{content:"⚖️";display:block;font-size:22px}body:has(#tab-compare.on){--a:#c2410c}
+#tab-channel{--c:#a16207}#tab-channel::before{content:"📺";display:block;font-size:22px}body:has(#tab-channel.on){--a:#a16207}
+#tab-research{--c:#15803d}#tab-research::before{content:"🔎";display:block;font-size:22px}body:has(#tab-research.on){--a:#15803d}
+#tab-make{--c:#0f766e}#tab-make::before{content:"✨";display:block;font-size:22px}body:has(#tab-make.on){--a:#0f766e}
+#tab-check{--c:#0369a1}#tab-check::before{content:"✅";display:block;font-size:22px}body:has(#tab-check.on){--a:#0369a1}
+#tab-saved{--c:#1d4ed8}#tab-saved::before{content:"⭐";display:block;font-size:22px}body:has(#tab-saved.on){--a:#1d4ed8}
+#tab-settings{--c:#475569}#tab-settings::before{content:"⚙️";display:block;font-size:22px}body:has(#tab-settings.on){--a:#475569}
+#tab-thumb{--c:#6d28d9}#tab-thumb::before{content:"🖼️";display:block;font-size:22px}body:has(#tab-thumb.on){--a:#6d28d9}
+#tab-calendar{--c:#a21caf}#tab-calendar::before{content:"📅";display:block;font-size:22px}body:has(#tab-calendar.on){--a:#a21caf}
+#tab-todo{--c:#be185d}#tab-todo::before{content:"📝";display:block;font-size:22px}body:has(#tab-todo.on){--a:#be185d}
+#tab-script{--c:#b91c1c}#tab-script::before{content:"🎙️";display:block;font-size:22px}body:has(#tab-script.on){--a:#b91c1c}
+#tab-qr{--c:#4d7c0f}#tab-qr::before{content:"🔳";display:block;font-size:22px}body:has(#tab-qr.on){--a:#4d7c0f}
+#tab-money{--c:#047857}#tab-money::before{content:"💰";display:block;font-size:22px}body:has(#tab-money.on){--a:#047857}
+body{--a:#e11d48;background:linear-gradient(160deg,#3b0764,#0c4a6e 50%,#064e3b) fixed;color:#fff;min-height:100vh}
+h2{margin:6px 0;font-size:28px;background:linear-gradient(90deg,#fde047,#fb7185,#c084fc,#38bdf8,#4ade80);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav button,nav button.on,body.light nav button,body.light nav button:not(.on){background:var(--c);color:#fff;border:3px solid transparent}
+nav button.on,body.light nav button.on{border-color:#fde047;transform:scale(1.04)}
+#page button,#page button:not(.recent){background:var(--a);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+#page .row button:nth-child(2){background:#7e22ce}#page .row button:nth-child(3){background:#047857}
+.card{background:rgba(10,10,30,.72);border:2px solid var(--a)}
+.grid>div{border-radius:10px;padding:8px 2px;background:#be123c}.grid>div:nth-child(2){background:#1d4ed8}.grid>div:nth-child(3){background:#047857}
+body.light{background:linear-gradient(160deg,#fef9c3,#fce7f3 45%,#dbeafe) fixed;color:#1f1235}
+body.light h2{background-image:linear-gradient(90deg,#be123c,#7e22ce,#0369a1,#047857)}
+body.light .card{background:#fff}body.light .grid>div{color:#fff}a{color:#7dd3fc}body.light a{color:#1d4ed8}small{color:#e2e8f0}
+</style>
+</head><body><main>
+<header><h2>Video Jaankari</h2><select id="lang" aria-label="Language"></select></header>
+<nav id="nav"></nav>
+<div id="page"></div>
+<p><small>Data: YouTube API Services · <a href="https://www.youtube.com/t/terms">YouTube Terms</a> · <a href="https://policies.google.com/privacy">Google Privacy</a></small></p>
+</main>
+<script>
+const API_KEY="";const LANGS={hi:"हिंदी",en:"English"},DICT={};
+</script>
+<script src="lang.js"></script><script src="qr.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get("lang","hi"),tab="video";
+if(!LANGS[lang])lang="hi";
+const T=(hi,en,...v)=>(lang==="hi"?hi:lang==="en"?en:DICT[lang][en]||en).replace(/\{(\d)\}/g,(m,i)=>v[i]);
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(x=>x!=null));return e};
+const btn=(text,fn,id)=>el("button",{textContent:text,onclick:fn,...(id?{id}:{})});
+const card=(...k)=>el("div",{className:"card"},...k);
+const num=n=>n==null?T("छिपा हुआ","Hidden"):Number(n).toLocaleString("en-IN");
+const getKey=()=>API_KEY||store.get("key","");
+async function copy(text,b){
+let ok=true;
+try{await navigator.clipboard.writeText(text)}catch(e){const a=el("textarea",{value:text});document.body.append(a);a.select();ok=document.execCommand("copy");a.remove()}
+b.textContent=ok?T("कॉपी हो गया","Copied"):T("कॉपी नहीं हुआ","Copy failed");
+}
+async function share(text,b){
+if(navigator.share){try{await navigator.share({text})}catch(e){}}else await copy(text,b);
+}
+function textCard(title,text,save){
+const c=el("button",{textContent:T("कॉपी","Copy")}),s=el("button",{textContent:T("शेयर","Share")});
+c.onclick=()=>copy(text,c);s.onclick=()=>share(text,s);
+const row=el("div",{className:"row"},c,s);
+if(save!==false){const v=btn(T("सेव","Save"),()=>{const l=store.get("saved",[]);if(!l.includes(text))l.unshift(text);store.set("saved",l.slice(0,100));v.textContent=T("सेव हो गया","Saved")});row.append(v)}
+return card(el("b",{textContent:title}),el("pre",{textContent:text||"—"}),row);
+}
+const statCard=list=>el("div",{className:"card grid"},...list.map(([l,v])=>el("div",{},el("b",{textContent:num(v)}),l)));
+function field(id,ph){
+const i=el("input",{id,placeholder:ph});
+const p=btn(T("पेस्ट","Paste"),async()=>{try{i.value=await navigator.clipboard.readText()}catch(e){i.focus();alert(T("बॉक्स को दबाकर रखें और Paste चुनें","Long-press the box and choose Paste"))}});
+p.className="small";return el("div",{className:"row"},i,p);
+}
+function videoId(s){
+s=s.trim();if(/^[\w-]{11}$/.test(s))return s;
+const m=s.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/live\/|\/embed\/)([\w-]{11})/);return m?m[1]:null;
+}
+async function api(path,params){
+const key=getKey();if(!key)throw new Error(T("पहले सेटिंग में API key डालें","Add your API key in Settings first"));
+const d=await (await fetch("https://www.googleapis.com/youtube/v3/"+path+"?"+new URLSearchParams({...params,key}))).json();
+if(d.error)throw new Error(d.error.message);return d.items||[];
+}
+function runner(label,id,out,job){
+const b=btn(label,async()=>{
+b.disabled=true;out.textContent=T("ला रहे हैं...","Loading...");
+try{const nodes=await job();out.replaceChildren(...nodes)}catch(e){out.textContent=e.message}
+b.disabled=false;
+},id);return b;
+}
+const need=(cond,hi,en)=>{if(!cond)throw new Error(T(hi,en))};
+async function getVideo(input){
+const id=videoId(input);need(id,"सही YouTube लिंक डालें","Enter a valid YouTube link");
+const v=(await api("videos",{part:"snippet,statistics",id}))[0];need(v,"वीडियो नहीं मिला","Video not found");return v;
+}
+const stats=v=>statCard([["Views",v.statistics.viewCount],["Likes",v.statistics.likeCount],["Comments",v.statistics.commentCount]]);
+function thumb(v){
+const t=v.snippet.thumbnails,url=(t.maxres||t.high||t.default).url;
+const b=btn(T("थंबनेल सेव करें (सिर्फ़ अपना वीडियो)","Save thumbnail (your own video only)"),async()=>{
+try{const blob=await (await fetch(url)).blob(),a=el("a",{href:URL.createObjectURL(blob),download:v.id+".jpg"});document.body.append(a);a.click();a.remove()}
+catch(e){window.open(url,"_blank")}
+});
+return [el("img",{src:url,alt:""}),b];
+}
+function hashtags(vids){
+const c={};vids.forEach(v=>new Set(((v.snippet.title+" "+(v.snippet.description||"")).match(/#[\p{L}\p{M}\p{N}_]+/gu)||[]).map(x=>x.toLowerCase())).forEach(x=>c[x]=(c[x]||0)+1));
+return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,15).map(x=>x[0]).join(" ");
+}
+const words=s=>s.trim().split(/\s+/).filter(Boolean);
+const makeTags=topic=>[...new Set(["#"+words(topic).join("").replace(/[^\p{L}\p{M}\p{N}_]/gu,""),...words(topic).map(w=>"#"+w.replace(/[^\p{L}\p{M}\p{N}_]/gu,"")),"#shorts","#india","#viral"].filter(x=>x.length>1))].join(" ");
+const pages={
+video(p){
+const out=el("div",{id:"out"});
+p.append(field("url",T("वीडियो का लिंक","Video link")),runner(T("डिटेल देखें","Get details"),"go",out,async()=>{
+const v=await getVideo($("url").value),s=v.snippet,link="https://youtu.be/"+v.id;
+store.set("recent",[link,...store.get("recent",[]).filter(x=>x!==link)].slice(0,5));
+return [...thumb(v),stats(v),card(`${s.channelTitle} · ${new Date(s.publishedAt).toLocaleDateString("en-IN")} · `,el("a",{href:link,target:"_blank",textContent:"YouTube"})),
+textCard("Title",s.title),textCard("Description",s.description),textCard("Tags",(s.tags||[]).join(", "))];
+}),out);
+const r=store.get("recent",[]);
+if(r.length)p.append(card(el("b",{textContent:T("हाल के लिंक","Recent")}),...r.map(x=>{const b=btn(x,()=>{$("url").value=x;$("go").click()});b.className="recent";return b})));
+},
+compare(p){
+const out=el("div",{id:"out"});
+p.append(field("a",T("पहला लिंक","First link")),field("b",T("दूसरा लिंक","Second link")),runner(T("तुलना करें","Compare"),"go",out,async()=>{
+const list=[await getVideo($("a").value),await getVideo($("b").value)];
+return list.flatMap(v=>[card(el("b",{textContent:v.snippet.title}),el("div",{textContent:v.snippet.channelTitle})),stats(v)]);
+}),out);
+},
+channel(p){
+const out=el("div",{id:"out"});
+p.append(field("ch",T("चैनल का @handle या लिंक","Channel @handle or link")),runner(T("चैनल देखें","View channel"),"go",out,async()=>{
+const raw=$("ch").value.trim(),id=raw.match(/channel\/(UC[\w-]{22})/),h=raw.match(/@[^\/?\s]+/);
+need(raw,"चैनल का नाम डालें","Enter a channel handle");
+const c=(await api("channels",{part:"snippet,statistics,contentDetails",...(id?{id:id[1]}:{forHandle:h?decodeURIComponent(h[0]):"@"+raw})}))[0];
+need(c,"चैनल नहीं मिला","Channel not found");
+const items=await api("playlistItems",{part:"snippet",playlistId:c.contentDetails.relatedPlaylists.uploads,maxResults:10});
+return [card(el("b",{textContent:c.snippet.title})),statCard([["Subscribers",c.statistics.hiddenSubscriberCount?null:c.statistics.subscriberCount],["Views",c.statistics.viewCount],["Videos",c.statistics.videoCount]]),
+...items.map(x=>card(el("a",{href:"https://youtu.be/"+x.snippet.resourceId.videoId,target:"_blank",textContent:x.snippet.title})))];
+}),out);
+},
+research(p){
+const out=el("div",{id:"out"});
+p.append(field("topic",T("विषय, जैसे: comedy video","Topic, e.g. comedy video")),runner(T("क्या चल रहा है देखें","See what's popular"),"go",out,async()=>{
+const q=$("topic").value.trim();need(q,"विषय लिखें","Enter a topic");
+const found=await api("search",{part:"snippet",type:"video",q,order:"viewCount",regionCode:"IN",maxResults:25,publishedAfter:new Date(Date.now()-90*864e5).toISOString()});
+need(found.length,"कोई वीडियो नहीं मिला","No videos found");
+const vids=await api("videos",{part:"snippet,statistics",id:found.map(x=>x.id.videoId).join(",")});
+vids.sort((a,b)=>(b.statistics.viewCount||0)-(a.statistics.viewCount||0));
+const n=vids.filter(v=>v.statistics.viewCount!=null).map(v=>+v.statistics.viewCount);
+const avg=num(n.length?Math.round(n.reduce((a,b)=>a+b,0)/n.length):null);
+return [card(T("ऐप का हिसाब: पिछले 90 दिन के {0} सबसे ज़्यादा देखे गए वीडियो का औसत {1} व्यूज़","App calculation: average of {0} most viewed videos from the last 90 days is {1} views",n.length,avg)),
+textCard("Hashtags",hashtags(vids)),...vids.slice(0,5).flatMap((v,i)=>[textCard(`#${i+1} · ${num(v.statistics.viewCount)} views`,v.snippet.title),textCard(`#${i+1} Description`,v.snippet.description)])];
+}),out);
+},
+make(p){
+const out=el("div",{id:"out"});
+p.append(field("topic",T("आपके वीडियो का विषय","Your video topic")),field("name",T("चैनल का नाम (ज़रूरी नहीं)","Channel name (optional)")),runner(T("बनाएँ","Create"),"go",out,async()=>{
+const t=$("topic").value.trim(),c=$("name").value.trim();need(t,"विषय लिखें","Enter a topic");
+const titles=[T("{0}: पूरी जानकारी आसान भाषा में","{0}: a simple complete guide",t),T("{0} के 5 तरीके जो आपको पता होने चाहिए","5 things to know about {0}",t),T("पहली बार {0}? यह ज़रूर देखें","New to {0}? Watch this first",t),T("{0}: शुरू से आख़िर तक","{0}: start to finish",t)];
+const desc=[T("इस वीडियो में हम बात करेंगे: {0}","In this video: {0}",t),T("वीडियो पसंद आए तो लाइक और सब्सक्राइब करें।","If you liked it, hit like and subscribe."),c,makeTags(t)].filter(Boolean).join("\n\n");
+return [...titles.map((x,i)=>textCard("Title "+(i+1),x)),textCard("Description",desc),textCard("Hashtags",makeTags(t))];
+}),out);
+},
+check(p){
+const out=el("div",{id:"out"}),i=el("input",{id:"title",placeholder:T("अपना टाइटल लिखें","Type your title")});
+i.oninput=()=>{
+const s=i.value.trim();if(!s){out.replaceChildren();return}
+const tips=[[s.length>=30&&s.length<=70,T("लंबाई {0}: 30 से 70 अक्षर रखें","Length {0}: aim for 30–70 characters",s.length)],
+[words(s).length>=4,T("कम से कम 4 शब्द रखें","Use at least 4 words")],[/\p{N}/u.test(s),T("हो सके तो कोई नंबर जोड़ें","Add a number if it fits")],
+[s!==s.toUpperCase()||s===s.toLowerCase(),T("पूरा टाइटल CAPITAL में न लिखें","Avoid ALL CAPS")],[(s.match(/#/g)||[]).length<=2,T("टाइटल में 2 से ज़्यादा हैशटैग न रखें","No more than 2 hashtags")]];
+out.replaceChildren(card(...tips.map(([ok,m])=>el("div",{textContent:(ok?"✅ ":"⚠️ ")+m}))),el("small",{textContent:T("ये सामान्य सुझाव हैं, व्यूज़ की गारंटी नहीं।","General tips, not a guarantee of views.")}));
+};
+p.append(i,out);
+},
+saved(p){
+const list=store.get("saved",[]);
+if(!list.length)p.append(card(T("अभी कुछ सेव नहीं है","Nothing saved yet")));
+list.forEach((x,i)=>{const c=textCard("#"+(i+1),x,false);c.append(btn(T("हटाएँ","Delete"),()=>{list.splice(i,1);store.set("saved",list);render()}));p.append(c)});
+},
+settings(p){
+const i=el("input",{id:"key",placeholder:"API key",type:"password",value:store.get("key","")});
+const b=btn(T("सेव करें","Save"),()=>{store.set("key",i.value.trim());b.textContent=T("सेव हो गया","Saved")},"savekey");
+if(!API_KEY)p.append(i,b);
+p.append(btn(T("लाइट / डार्क थीम","Light / dark theme"),()=>{store.set("light",!store.get("light",false));render()},"theme"));
+if(installer)p.append(btn(T("ऐप इंस्टॉल करें","Install app"),async()=>{installer.prompt();await installer.userChoice;installer=null;render()},"install"));
+p.append(btn(T("मेरा सारा डेटा मिटाएँ","Clear all my data"),()=>{if(confirm(T("पक्का मिटाना है?","Delete everything?"))){store.set("saved",[]);store.set("key","");store.set("recent",[]);store.set("plan",[]);store.set("done",[]);render()}},"wipe"));
+}};
+const names={video:["वीडियो","Video"],compare:["तुलना","Compare"],channel:["चैनल","Channel"],research:["रिसर्च","Research"],make:["बनाएँ","Create"],check:["टाइटल जाँच","Title check"],saved:["सेव लिस्ट","Saved"],settings:["सेटिंग","Settings"]};
+function render(){
+document.documentElement.lang=lang;$("lang").value=lang;
+document.body.classList.toggle("light",store.get("light",false));
+$("nav").replaceChildren(...Object.keys(names).map(k=>{const b=btn(T(...names[k]),()=>{tab=k;render()},"tab-"+k);if(k===tab)b.className="on";return b}));
+const p=$("page");p.replaceChildren();pages[tab](p);
+p.querySelectorAll("input").forEach(i=>i.addEventListener("keydown",e=>{const g=$("go");if(e.key==="Enter"&&g&&!g.disabled)g.click()}));
+}
+$("lang").append(...Object.entries(LANGS).map(([v,t])=>el("option",{value:v,textContent:t})));
+$("lang").onchange=()=>{lang=$("lang").value;store.set("lang",lang);render()};
+let installer=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();installer=e;if(tab==="settings")render()});
+render();
+</script>
+<script>
+const area=(id,ph)=>el("input",{id,placeholder:ph});
+const note=(hi,en)=>el("small",{textContent:T(hi,en)});
+Object.assign(names,{thumb:["थंबनेल","Thumbnail"],calendar:["कैलेंडर","Calendar"],todo:["चेकलिस्ट","Checklist"],script:["स्क्रिप्ट","Script"],qr:["QR कोड","QR code"],money:["कमाई अंदाज़ा","Earnings"]});
+Object.assign(pages,{
+thumb(p){
+const file=el("input",{id:"photo",type:"file",accept:"image/*"}),text=area("ttext",T("थंबनेल पर लिखने का टेक्स्ट","Text for the thumbnail")),
+color=el("input",{id:"tcolor",type:"color",value:"#ffdd00"}),cv=el("canvas",{id:"cv",width:1280,height:720}),g=cv.getContext("2d");
+let img=null;
+const draw=()=>{
+g.fillStyle="#312e81";g.fillRect(0,0,1280,720);
+if(img){const s=Math.max(1280/img.width,720/img.height);g.drawImage(img,(1280-img.width*s)/2,(720-img.height*s)/2,img.width*s,img.height*s)}
+g.font="bold 110px system-ui,sans-serif";g.textAlign="center";g.lineWidth=16;g.lineJoin="round";g.strokeStyle="#000";g.fillStyle=color.value;
+const lines=[""];
+words(text.value).forEach(w=>{const t=(lines.at(-1)+" "+w).trim();if(g.measureText(t).width>1180&&lines.at(-1))lines.push(w);else lines[lines.length-1]=t});
+lines.slice(0,3).forEach((l,i,a)=>{const y=670-(a.length-1-i)*130;g.strokeText(l,640,y,1200);g.fillText(l,640,y,1200)});
+};
+file.onchange=()=>{const f=file.files[0];if(!f)return;const i=new Image();i.onload=()=>{img=i;draw()};i.src=URL.createObjectURL(f)};
+text.oninput=color.oninput=draw;
+p.append(file,text,color,cv,btn(T("थंबनेल डाउनलोड करें","Download thumbnail"),()=>{const a=el("a",{href:cv.toDataURL("image/jpeg",.9),download:"thumbnail.jpg"});document.body.append(a);a.click();a.remove()},"dl"));draw();
+},
+calendar(p){
+const date=el("input",{id:"cdate",type:"date"}),title=area("ctitle",T("वीडियो का नाम","Video name"));
+const list=store.get("plan",[]);
+p.append(date,title,btn(T("जोड़ें","Add"),()=>{if(!date.value||!title.value.trim())return alert(T("तारीख़ और नाम दोनों भरें","Enter both date and name"));list.push([date.value,title.value.trim()]);list.sort();store.set("plan",list);render()},"add"),
+note("यह सिर्फ़ सूची है, अलार्म नहीं बजेगा।","This is a list only; it will not ring an alarm."));
+list.forEach((x,i)=>p.append(card(el("b",{textContent:x[0]}),el("div",{textContent:x[1]}),btn(T("हटाएँ","Delete"),()=>{list.splice(i,1);store.set("plan",list);render()}))));
+},
+todo(p){
+const items=[["थंबनेल बनाया","Thumbnail made"],["टाइटल जाँचा","Title checked"],["डिस्क्रिप्शन लिखा","Description written"],["हैशटैग जोड़े","Hashtags added"],["आवाज़ और वीडियो जाँचा","Audio and video checked"],["संगीत इस्तेमाल करने की अनुमति है","I have rights to the music"]];
+const done=store.get("done",[]);
+p.append(card(...items.map((x,i)=>{const c=el("input",{type:"checkbox",checked:done.includes(i)});c.style.width="auto";
+c.onchange=()=>{const s=new Set(store.get("done",[]));c.checked?s.add(i):s.delete(i);store.set("done",[...s])};return el("label",{className:
